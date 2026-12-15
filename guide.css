@@ -30,10 +30,6 @@ nav a[aria-current]{color:var(--mint);background:var(--active);font-weight:600}
 main{min-width:0;flex:1;padding:52px 0 85px clamp(32px,5vw,72px);border-left:1px solid var(--line)}
 article,footer{max-width:806px}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:var(--mint)}
-.meta .source{letter-spacing:.6px;margin-left:auto}
-.meta .source a{text-decoration:none}
-.meta .source a:hover{text-decoration:underline}
-@media(max-width:515px){.meta .source{width:100%}}
 .meta i{width:7px;height:7px;background:var(--orange);border-radius:50%}
 .meta span{color:var(--dim);text-transform:none;font-weight:400;letter-spacing:.5px}
 h1,h2,h3,strong{color:var(--ink)}
