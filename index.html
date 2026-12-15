@@ -45,7 +45,7 @@
 <a class="h3" href="#read-the-projections">Read the projections</a>
 <a class="h3" href="#focus-on-a-decision">Focus on a decision</a>
 <a class="h3" href="#check-the-evidence">Check the evidence</a>
-<a class="h3" href="#try-the-bookshop-example">Try the bookshop example</a>
+<a class="h3" href="#compare-two-sessions-on-the-tour">Compare two sessions on the tour</a>
 <p>Visual language</p>
 <a class="h2" href="#choose-a-look">Choose a look</a>
 <a class="h2" href="#foundry-streamline">Foundry Streamline</a>
@@ -61,21 +61,21 @@
         <h1>Tanagra user guide</h1>
         <p class="lede">Follow a request from one decision to the next. See where parallel changes meet, then check the code behind them.</p>
         <figure>
-          <a href="screenshots/parallel-open.jpg" aria-label="Open the full bookshop screenshot">
-            <img src="screenshots/parallel-open.jpg" width="1790" height="1120" alt="Two versions of the same delivery router rise above the bookshop’s floor in separate coding sessions.">
+          <a href="screenshots/parallel-open.jpg" aria-label="Open the full projection screenshot">
+            <img src="screenshots/parallel-open.jpg" width="1790" height="1120" alt="Two versions of the same delivery router rise above the floor in separate coding sessions.">
           </a>
           <figcaption>Two agents are changing <strong>Choose delivery</strong>. Each raised machine shows one proposal.</figcaption>
         </figure>
-        <div class="actions"><a href="#learn-tanagra">Start the tour <span>→</span></a><a href="#compare-sessions-branches-and-commits">Compare changes <span>→</span></a></div>
+        <div class="actions"><a href="https://rschwabco.github.io/get-tanagra/">Get Tanagra <span>↗</span></a><a href="#learn-tanagra">Start the tour <span>→</span></a><a href="#compare-sessions-branches-and-commits">Compare changes <span>→</span></a></div>
         <p>Tanagra draws a model of your software called a <strong>floor</strong>. In the Foundry view, each machine represents a component. A moving <strong>token</strong> stands for something the system handles, such as an order. Its route shows how work can pass between components. Use the model to decide what to check in the code, a test or a real trace.</p>
       </div>
       <h2 id="install-on-mac" tabindex="-1">Install on Mac</h2>
-<p>Tanagra runs on Apple silicon with macOS 13 or later. The installer is available
-to people with access to the private Tanagra repository. Sign in to GitHub,
-open <strong>Releases</strong>, and download the Mac disk image. Open the image, drag
-<strong>Tanagra</strong> into <strong>Applications</strong>, and launch it from there.</p>
+<p>Tanagra runs on Apple silicon with macOS 13 or later.
+<a href="https://github.com/rschwabco/get-tanagra/releases/latest/download/Tanagra-arm64.dmg">Download the signed disk image</a>.
+Open it, drag <strong>Tanagra</strong> into <strong>Applications</strong>, then open the app there.
+The tour works before you connect an agent or open a project.</p>
 <h2 id="learn-tanagra" tabindex="-1">Learn Tanagra</h2>
-<p><strong>Help → Take the Tanagra Tour</strong> opens a local bookshop project. The 16 chapters
+<p><strong>Help → Take the Tanagra Tour</strong> opens a local practice project. The 16 chapters
 use a practice floor and include neural audio. Choose <strong>Narrated tour</strong> to listen.
 No folder, agent, Python installation or model download is needed for the tour.
 Skip at any time, then resume or restart from Help. The <strong>?</strong> button in the
@@ -418,8 +418,8 @@ or hold Shift and scroll to move the planes gradually. Scroll without Shift
 to zoom. Choose <strong>Combined</strong> to return the projections to their machines.
 The code in each checkout stays untouched.</p>
 <p>In this <strong>Closed</strong> view, both sessions change <strong>Choose delivery</strong>. Follow
-the line up from the lid. The lower router requests express labels. The
-upper router handles failed reservations. Both still choose one exit.
+the line up from the lid. Two routers use different rules to choose an
+exit. The copper part on each one shows how the rule differs.
 <a href="screenshots/parallel-open.jpg">Open the same assembly</a> to compare those
 two versions with the original router.</p>
 <p><img loading="lazy" width="1790" height="1120" src="screenshots/parallel-closed.jpg" alt="Two versions of the delivery router above its closed assembly, with a different copper rule on each" /></p>
@@ -474,17 +474,14 @@ identify who made an uncommitted edit. In a folder containing several
 repositories, Tanagra checks up to 12 indexed linked worktrees and shows up
 to 96 tracked source paths per checkout. Check the comparison base in
 the sidebar. This adds no watches.</p>
-<h3 id="try-the-bookshop-example" tabindex="-1">Try the bookshop example</h3>
-<p>Open <strong>Help → Take the Tanagra Tour</strong> and choose
-<strong>Who is changing delivery?</strong> Three sessions work across two bookshop
-checkouts. At <strong>Choose delivery</strong>, one change blocks printing when a book
-is unavailable. Another requests express labels. Test an express order
-for a book that ran out. The customer should get a delay notice and the
-printer should receive nothing.</p>
-<p><strong>Read the order</strong> and <strong>Reserve stock</strong> also change. They share
-<code>checkout.ts</code>, but each machine has just one contributor. <strong>Shared</strong> focuses on <strong>Choose delivery</strong>. Check the actual
-diff and test the two changes together before concluding they conflict.</p>
-<p><img loading="lazy" width="1790" height="1120" src="screenshots/tour-focus.jpg" alt="Two sessions change the same delivery decision in the bookshop tour" /></p>
+<h3 id="compare-two-sessions-on-the-tour" tabindex="-1">Compare two sessions on the tour</h3>
+<p>Open <strong>Help → Take the Tanagra Tour</strong> and choose <strong>Who is changing delivery?</strong>
+Select <strong>Shared</strong> to find a decision that two sessions changed. Lift the
+projections to see what each session did, then follow each outgoing path
+to see which outcomes are affected. Clear the filter to see changes made by
+a single contributor. Even when two sessions edit the same
+source file, they can be working on different decisions.</p>
+<p><img loading="lazy" width="1790" height="1120" src="screenshots/tour-focus.jpg" alt="Two sessions change the same decision in the tour" /></p>
 <h2 id="choose-a-look" tabindex="-1">Choose a look</h2>
 <p>Choose <strong>View → Look → Emergence</strong> for cinematic lighting, floating labels
 and consistent assembly colors across views. Use <strong>View → Look → Foundry
@@ -585,11 +582,14 @@ agent separately and can send code excerpts and project context to its
 provider. For a walk without an agent request, try <strong>Walkthrough</strong> or
 <strong>Narrate → Local notes</strong>.</p>
 <h3 id="update-tanagra" tabindex="-1">Update Tanagra</h3>
-<p>In the Mac app, <strong>Help → What Changed in Tanagra</strong> opens release notes.
-Use <strong>Tanagra → Check for Updates…</strong> to check for a release. For private
-releases, the Mac needs a GitHub CLI login with repository access.</p>
+<p>Quit Tanagra and download the latest version from the
+<a href="https://rschwabco.github.io/get-tanagra/">Tanagra website</a>. Open the disk image
+and replace Tanagra in <strong>Applications</strong>. Reopen the app and choose
+<strong>Help → What Changed in Tanagra</strong> for release notes.</p>
+<p>The built-in updater (<strong>Tanagra → Check for Updates…</strong>) requires a GitHub
+CLI login with access to the private repository.</p>
 <h2 id="voice-setup-for-your-projects" tabindex="-1">Voice setup for your projects</h2>
-<p>The bookshop tour includes prerecorded speech. To generate new narration
+<p>The built-in tour includes prerecorded speech. To generate new narration
 for your own projects, install the optional Kokoro voice locally. With
 Python 3.12 installed, run the following in Terminal. This one-time setup
 downloads packages, the English language model and the Kokoro model and voice.</p>
