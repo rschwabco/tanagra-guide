@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Learn Tanagra for Mac. Follow a request through a codebase, compare changes across sessions and worktrees, and check the evidence behind the model.">
+  <title>Tanagra user guide</title>
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to guide</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="#overview">
+      <svg aria-hidden="true" viewBox="0 0 100 100">
+        <path fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" d="M90 8H24Q9 8 9 23V77Q9 92 24 92H90M10 50H55"/>
+        <path fill="#ff914c" d="M48 50l11-20h23l11 20-11 20H59Z"/>
+      </svg>
+      Tanagra <span>Guide</span>
+    </a>
+    <button id="find" aria-label="Search the guide">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></svg>
+      <span>Search the guide</span><kbd>/</kbd>
+    </button>
+    <button id="menu" aria-expanded="false" aria-controls="contents">Contents</button>
+  </div>
+</header>
+<div class="layout">
+  <nav id="contents" aria-label="Guide sections"><a href="#overview">Overview</a>
+<p>First steps</p>
+<a class="h2" href="#install-on-mac">Install on Mac</a>
+<a class="h2" href="#learn-tanagra">Narrated tour</a>
+<a class="h2" href="#get-started">Follow a request</a>
+<p>Explore a system</p>
+<a class="h2" href="#the-live-floor">The live floor</a>
+<a class="h3" href="#inspect-a-machine">Inspect a machine</a>
+<a class="h3" href="#ask-for-an-explanation">Ask for an explanation</a>
+<a class="h3" href="#what-tanagra-remembers">What Tanagra remembers</a>
+<p>Review changes</p>
+<a class="h2" href="#compare-sessions-branches-and-commits">Compare changes</a>
+<a class="h3" href="#check-comparison-coverage">Coverage and limits</a>
+<a class="h2" href="#parallel-work">Parallel work</a>
+<a class="h3" href="#read-the-projections">Read the projections</a>
+<a class="h3" href="#focus-on-a-decision">Focus on a decision</a>
+<a class="h3" href="#check-the-evidence">Check the evidence</a>
+<a class="h3" href="#try-the-bookshop-example">Try the bookshop example</a>
+<p>Visual language</p>
+<a class="h2" href="#choose-a-look">Choose a look</a>
+<a class="h2" href="#foundry-streamline">Foundry Streamline</a>
+<a class="h2" href="#read-a-lens">The ten lenses</a>
+<p>Setup</p>
+<a class="h2" href="#agent-connections-and-updates">Connect an agent</a>
+<a class="h3" href="#update-tanagra">Update Tanagra</a>
+<a class="h2" href="#voice-setup-for-your-projects">Voice setup for your projects</a></nav>
+  <main>
+    <article>
+      <div id="overview" tabindex="-1">
+        <div class="meta"><i></i> Tanagra for Mac <span>v1.2.1</span></div>
+        <h1>Tanagra user guide</h1>
+        <p class="lede">Follow a request from one decision to the next. See where parallel changes meet, then check the code behind them.</p>
+        <figure>
+          <a href="screenshots/parallel-open.jpg" aria-label="Open the full bookshop screenshot">
+            <img src="screenshots/parallel-open.jpg" width="1790" height="1120" alt="Two versions of the same delivery router rise above the bookshop’s floor in separate coding sessions.">
+          </a>
+          <figcaption>Two agents are changing <strong>Choose delivery</strong>. Each raised machine shows one proposal.</figcaption>
+        </figure>
+        <div class="actions"><a href="#learn-tanagra">Start the tour <span>→</span></a><a href="#compare-sessions-branches-and-commits">Compare changes <span>→</span></a></div>
+        <p>Tanagra draws a model of your software called a <strong>floor</strong>. In the Foundry view, each machine represents a component. A moving <strong>token</strong> stands for something the system handles, such as an order. Its route shows how work can pass between components. Use the model to decide what to check in the code, a test or a real trace.</p>
+      </div>
+      <h2 id="install-on-mac" tabindex="-1">Install on Mac</h2>
+<p>Tanagra runs on Apple silicon with macOS 13 or later. The installer is available
+to people with access to the private Tanagra repository. Sign in to GitHub,
+open <strong>Releases</strong>, and download the Mac disk image. Open the image, drag
+<strong>Tanagra</strong> into <strong>Applications</strong>, and launch it from there.</p>
+<h2 id="learn-tanagra" tabindex="-1">Learn Tanagra</h2>
+<p><strong>Help → Take the Tanagra Tour</strong> opens a local bookshop project. The 16 chapters
+use a practice floor and include neural audio. Choose <strong>Narrated tour</strong> to listen.
+No folder, agent, Python installation or model download is needed for the tour.
+Skip at any time, then resume or restart from Help. The <strong>?</strong> button in the
+floor toolbar and <strong>Help → Tanagra User Guide</strong> open the searchable guide.
+Each chapter links to a related article and every practice action stays in
+the example project.</p>
+<p>Click the <strong>Tanagra logo</strong> to see the running version, build and release notes.</p>
+<h2 id="get-started" tabindex="-1">Get started</h2>
+<ol>
+<li>Choose <strong>File → Watch a Folder…</strong> (⌘O), select a project and choose
+<strong>Watch</strong>. If you’re in Workspace tools, use <strong>Precision floor</strong> to return
+to the view described here.</li>
+<li>Start with a question, such as “Can two customers order the last copy?”
+Pick an entry point in the starts and outcomes menu. <strong>Follow a token</strong>
+shows a possible route. At a fork, choose a branch, then revisit the fork
+to follow the other path. <strong>Walkthrough</strong> explores a wider set of routes.</li>
+<li>Hover over a token to slow it down. Click to pin its route and press
+Escape to release it. Point at a pipe to see what it connects. Click a
+machine to inspect its behavior. Use <strong>Evidence</strong> to check the files and
+distinguish a measured call order from a described handoff.</li>
+<li>Select a machine and open <strong>What if</strong>. Try “What if it stopped sending?”
+on the temporary floor. Check <strong>Downstream</strong> and <strong>No longer reachable</strong>
+to see which outcomes still have a path. <strong>Undo</strong> removes the last step.
+<strong>Reset</strong> clears the experiment. Verify any prediction against the real code.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>On the Precision floor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scroll or pinch</td>
+<td>Zoom at the pointer</td>
+</tr>
+<tr>
+<td>Shift-scroll or Shift-pinch</td>
+<td>Separate or reassemble layers, or adjust spacing in Parallel work</td>
+</tr>
+<tr>
+<td>Drag</td>
+<td>Orbit Foundry or pan a flat diagram</td>
+</tr>
+<tr>
+<td>Shift-drag or W A S D</td>
+<td>Pan the floor</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Fit the view</td>
+</tr>
+<tr>
+<td>Right-click, Out</td>
+<td>Move one level in or out</td>
+</tr>
+<tr>
+<td>Shift-click</td>
+<td>Choose machines for narration, or changes across planes</td>
+</tr>
+<tr>
+<td>⌘K, ⌘F</td>
+<td>Find a session or folder, find a machine</td>
+</tr>
+<tr>
+<td><code>[</code> or <code>]</code></td>
+<td>Cycle through lenses</td>
+</tr>
+<tr>
+<td><code>\</code></td>
+<td>Add or remove a second view</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>Pause and ask about the current step</td>
+</tr>
+<tr>
+<td>?</td>
+<td>Show keyboard shortcuts</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-live-floor" tabindex="-1">The live floor</h2>
+<p>Use <strong>As measured</strong> to see structure identified in the source. A <strong>described</strong>
+floor uses a project description to group components by purpose. If a
+description is available, switch between the two to check how a familiar
+business step maps to the code.</p>
+<ul>
+<li>The folder name opens the project switcher. The next breadcrumb switches
+between the described and measured floors. The session breadcrumb selects
+a session in this checkout. The bottom right button selects a saved change
+or the current floor. With no session selected, the latest folder change
+is shown. A session with no associated saves shows the current floor.</li>
+<li>Large folders can open on a preview while the rest of the source is indexed.
+Check coverage in <strong>Evidence</strong> for linked checkouts kept separate or files
+deferred by the index limits. Open a linked checkout on its own to explore it.</li>
+<li><strong>Project tools → Workspace tools</strong> opens the original save timeline,
+reading controls, what-if scenarios and simultaneous worktree views.
+Use <strong>Precision floor</strong> to return.</li>
+</ul>
+<h3 id="inspect-a-machine" tabindex="-1">Inspect a machine</h3>
+<p><strong>Closed</strong> shows a cover for each assembly of related machines. <strong>Open</strong>
+exposes the machines in the same layout. A large floor is split into
+pages of up to 45 machines. Switch pages on the floor or search with ⌘F.
+Use <strong>All labels</strong> to identify everything in view and <strong>Focused labels</strong>
+to follow one route.</p>
+<p>Read a machine in three parts. The <strong>operation</strong> is its job, the <strong>payload</strong>
+is what it handles, and a <strong>rule</strong> changes how it does the job. Two stores
+can share a body while one holds cached results that expire and the other
+keeps customer profiles indexed by ID. When paths converge, check whether
+the machine accepts any arrival (<strong>Gather</strong>) or needs all inputs (<strong>Merge</strong>).</p>
+<p>Right-click an open machine to enter <strong>Board</strong>. Use <strong>Out</strong> to step back.
+Shift-click <strong>Closed</strong>, <strong>Open</strong> or <strong>Board</strong> to slow the transition.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Board view</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Handoffs</strong></td>
+<td>Follow an input or output to a neighboring machine. <strong>Back</strong> retraces your path.</td>
+</tr>
+<tr>
+<td><strong>Circuit</strong></td>
+<td>Choose a chip to find its declaration in the source.</td>
+</tr>
+<tr>
+<td><strong>Calls</strong></td>
+<td>Check who calls the selected function and which functions it invokes. A reference alone can mean a function was passed along.</td>
+</tr>
+<tr>
+<td><strong>Parts</strong></td>
+<td>Inspect the operation, rule and payload. <strong>Preview a different payload</strong> changes only the drawing.</td>
+</tr>
+<tr>
+<td><strong>Edits</strong></td>
+<td>Where a change is available, locate an edited declaration in <strong>Circuit</strong>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>If a machine has no mapped declarations, start with <strong>Handoffs</strong>.
+<strong>Evidence</strong> can still identify a file or a declaration that an edit removed.</p>
+<h3 id="ask-for-an-explanation" tabindex="-1">Ask for an explanation</h3>
+<ul>
+<li><strong>Narrate</strong> in the sidebar and the floor toolbar offers two starting points.
+<strong>How it works</strong> explains the current design. <strong>Recent changes</strong> explains the
+selected session, save or worktree comparison, or the latest recorded change.
+If there is no relevant record, Tanagra says so. Both actions use the signed-in
+coding agent with code excerpts and can play the result with <a href="#voice-setup-for-your-projects">Kokoro on this Mac</a>.</li>
+<li>Shift-click components or use <strong>Select</strong> and check machines in the list.
+A closed cover selects its contents. Pick up to 45 machines across pages.
+The agent can read callers and dependencies for context, but only the chosen
+components get stops. A single selection gets one standalone explanation.
+Use <strong>Clear all</strong> for a whole-floor explanation.</li>
+<li><strong>Walkthrough</strong> visits representative changes or sections of a project.
+Open <strong>Chapters</strong> to choose a starting point. <strong>Follow a token</strong> follows
+one route through connected handoffs. Neither records live traffic.</li>
+<li>Press <strong>Q</strong> or choose <strong>Ask</strong> to interrupt playback. Type your question
+and press Enter. On supported Apple silicon Macs with macOS 26 or later,
+<strong>Mic</strong> transcribes English on the device. Review the text before sending.</li>
+</ul>
+<h3 id="what-tanagra-remembers" tabindex="-1">What Tanagra remembers</h3>
+<ul>
+<li><strong>Project terms</strong> under Narrate shows plain explanations of names used
+in the walkthrough. Click a term below a passage to pause and hear its
+definition. <strong>I know this</strong> skips its definition next time. <strong>Explain again</strong>
+asks for a fresh explanation. Asking “What is X?” with <strong>Ask</strong> also requests
+a refresher for a recognized term. These preferences affect new narration.
+Replaying the same prepared audio keeps the same words.</li>
+<li>Adaptation starts with no assumed project knowledge. Tanagra tracks definitions
+in clips that play to completion. Hearing one on a later day can shorten
+future reminders. Inferred familiarity fades after three weeks and expires
+after 60 days. An explicit choice to skip a definition stays until corrected.
+<strong>Project terms → Adapt explanations</strong> pauses this behavior. Under <strong>What Tanagra
+remembers</strong>, reset it for the current checkout. The local profile holds up to
+128 term names, short meanings, levels and last updates. Only names and
+familiarity levels (up to 32) accompany the coding agent's usual evidence.
+No questions, listening log or voice recordings are kept in this profile.</li>
+<li><strong>My understanding</strong> keeps behavioral topics separate from definitions.
+Ask about a decision, check a handoff or a read/write relationship, or set
+the depth directly. Open a topic to review or correct the evidence.
+The model applies to the same folder in linked Git worktrees. Only the next
+explanation adapts. Changing the mapped rule or connection invalidates a
+prediction. Inferred signals soften at 21 days and expire at 60.</li>
+<li><strong>Sources &amp; privacy</strong> controls the local activity used for examples.
+Session-linked saves and verified edits are context. Only a prediction or
+direct feedback gives evidence of understanding. Optional question matching
+uses unambiguous names on described floors. Both sources sample up to 12
+recent local Codex or Claude Code logs, up to the last 2 MiB of each.
+The local profile holds up to 180 behavioral topics. The narrator receives
+up to 12 relevant topic and depth hints, with no conversation or edit logs.
+Resetting understanding leaves terminology and original sessions alone.</li>
+</ul>
+<h2 id="compare-sessions-branches-and-commits" tabindex="-1">Compare sessions, branches and commits</h2>
+<p>For a single saved change, choose the session and save on the live floor.
+Select a machine and open <strong>Behavior</strong>. Where a reading is available,
+<strong>Before</strong>, <strong>Compare</strong> and <strong>After</strong> show the earlier rule, the difference
+and the new rule. Check <strong>Still true</strong> for behavior that stayed the same.
+An earlier save or a later edit can leave only the measured change available.</p>
+<p>For a comparison you define, use <strong>Compare</strong> in the top bar of your own
+project, or <strong>Compare changes</strong> inside <strong>Parallel work</strong>.</p>
+<ol>
+<li>Choose <strong>Repository</strong>. In a folder containing multiple repositories,
+<strong>Workspace sessions</strong> compares recorded sessions across the folder.
+Choose a specific repository for branches and commits.</li>
+<li>Under <strong>Review</strong> on the right, choose one type and select one or more
+items. Search by session title, branch name, commit message, short SHA
+or <code>@author</code>. Use <strong>Load more</strong> for older matches.</li>
+<li>Choose one <strong>Baseline</strong> on the left. Verify its name and the arrow
+at the bottom. The swap button reverses a single comparison when both
+directions are supported.</li>
+<li>Choose <strong>Compare</strong>. Each selection gets a letter and a separate plane.
+Use the letters in the bottom strip to inspect a version. <strong>Edit
+comparison</strong> lets you change the baseline while retaining your selections.
+<strong>Done</strong> returns to the live floor.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Review</th>
+<th>Allowed baseline</th>
+<th>What the comparison covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sessions</td>
+<td>Branch or session</td>
+<td>Last recorded saves on paths with evidence on both sides</td>
+</tr>
+<tr>
+<td>Branches</td>
+<td>Branch or session</td>
+<td>Locally available branch tips, including local copies of remote branches</td>
+</tr>
+<tr>
+<td>Commits</td>
+<td>Commit or session</td>
+<td>A separate snapshot at each selected commit, even for consecutive picks</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example, compare two feature branches to <code>main</code>. Plane A shows the
+difference from <code>main</code> to the first branch. Plane B starts at the same
+<code>main</code> and shows the second branch. A change present in both can appear
+twice. Tanagra leaves the branches separate. To isolate what one commit
+introduced, choose its parent as the baseline and that commit under <strong>Review</strong>.</p>
+<h3 id="check-comparison-coverage" tabindex="-1">Check comparison coverage</h3>
+<ul>
+<li>Git comparisons use committed snapshots. To include local edits, use
+<strong>Project tools → Manage worktrees</strong> to watch the checkout, then
+<strong>Compare worktrees</strong>. A worktree diff includes commits since the
+branch diverged and uncommitted edits.</li>
+<li>With a session on either side, Tanagra compares only recorded paths where
+it can establish both versions. A save can include earlier work by
+someone else. Check the coverage count on each plane. If two sessions
+have no comparable saved state, try a Git baseline.</li>
+<li>Each comparison that includes a session considers up to 96 recorded
+paths. A Git-to-Git comparison samples up to 192 eligible changed paths.
+Large edits can be excerpted further. Inspect the original diff when a
+decision matters or the floor shows a partial sample.</li>
+<li>If a selected version moves before it can be read, use <strong>Edit comparison</strong>
+and reselect it. A blank plane can also mean that an edit falls outside
+the current floor.</li>
+</ul>
+<h2 id="parallel-work" tabindex="-1">Parallel work</h2>
+<p>Turn on <strong>Parallel work</strong> on the Foundry floor. It opens in <strong>Combined</strong>.
+Each colored band and letter on a machine matches a session or checkout
+in the sidebar. <a href="#compare-sessions-branches-and-commits">Comparisons against a baseline</a>
+use the same projection controls for each selected version. In <strong>Closed</strong>,
+look for these marks on the lid above the machine.
+Select a marked machine to see who changed it and what it does differently.</p>
+<h3 id="read-the-projections" tabindex="-1">Read the projections</h3>
+<p>Open a session or a page of Parallel work. The floor shows saved changes
+immediately. With <strong>Settings → By itself → Read each change as it arrives</strong>
+enabled, your selected agent can read saved comparisons and relevant code
+excerpts to fill in missing visual changes. This counts toward your daily
+limit. Tanagra reuses the interpretation when you revisit the same change.
+You can keep navigating while it reads.</p>
+<p>Choose <strong>Exploded</strong>. Follow one machine as it rises onto each contributor’s
+plane. Each projection shows that contributor’s change to the machine.
+Two projections above one machine are two contributions to compare.
+Their height doesn’t tell you which change came first.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What to look for</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Letter and rim color</td>
+<td>The session, checkout or selected version represented by this projection</td>
+</tr>
+<tr>
+<td>Same body, different copper part</td>
+<td>The operation stays the same. A rule or the payload it handles changes. Read the label for the specific effect.</td>
+</tr>
+<tr>
+<td>Different body</td>
+<td>The operation itself changes, such as routing to one destination versus sending to every branch.</td>
+</tr>
+<tr>
+<td>Retracting machine and crossed socket</td>
+<td>This contribution removes the component.</td>
+</tr>
+<tr>
+<td><strong>Preserved</strong></td>
+<td>The available evidence says that behavior stayed the same.</td>
+</tr>
+<tr>
+<td><strong>Reading behavior…</strong></td>
+<td>Tanagra is checking the evidence for this component.</td>
+</tr>
+<tr>
+<td><strong>Internal change</strong></td>
+<td>The reader can describe a specific step, but the end result is still unclear.</td>
+</tr>
+<tr>
+<td>Dim projection with a broken outline</td>
+<td>Tanagra shows the recorded activity in the current flow. A missing comparison leaves the machine in its original shape.</td>
+</tr>
+</tbody>
+</table></div>
+<p>An <strong>Outcome</strong> shows what happens to the same input in each version.
+A raised gate lets it through. A lowered gate stops it. A lens above a
+clamped item holds it for human review. Several pieces on rollers arrive
+progressively, while one strapped bundle arrives complete. A bell signals
+a notification, a bypass redirects the item, a key identifies a match and
+a row of flat entries records the result. When only the effect is clear
+and no part fits, the machine keeps its shape and the label explains the change.</p>
+<p>Zoom in on a decision before you lift the planes. The camera makes room
+for the projections above the machines in view. Drag the separation slider
+or hold Shift and scroll to move the planes gradually. Scroll without Shift
+to zoom. Choose <strong>Combined</strong> to return the projections to their machines.
+The code in each checkout stays untouched.</p>
+<p>In this <strong>Closed</strong> view, both sessions change <strong>Choose delivery</strong>. Follow
+the line up from the lid. The lower router requests express labels. The
+upper router handles failed reservations. Both still choose one exit.
+<a href="screenshots/parallel-open.jpg">Open the same assembly</a> to compare those
+two versions with the original router.</p>
+<p><img loading="lazy" width="1790" height="1120" src="screenshots/parallel-closed.jpg" alt="Two versions of the delivery router above its closed assembly, with a different copper rule on each" /></p>
+<h3 id="focus-on-a-decision" tabindex="-1">Focus on a decision</h3>
+<ul>
+<li>Choose <strong>Sessions</strong> to separate coding runs, even in one checkout.
+<strong>Worktrees</strong> compares checkouts. <strong>Choose planes</strong> lets you narrow the
+comparison by agent, task, branch or machine. Use <strong>Working now</strong> for active
+sessions or <strong>With changes</strong> for sessions with edits mapped to machines.</li>
+<li>The floor shows up to three planes at a time. If you see a range such
+as <strong>1–3 of 6 planes</strong>, use the arrows to compare the next group.</li>
+<li>Choose <strong>Shared</strong> to see machines changed on several planes. Reading a
+machine’s code or editing another component in the same source file
+doesn’t count as changing that machine.</li>
+<li>Choose one assembly in <strong>All sections</strong> to dim the rest of the floor.
+Shift-click individual projections on different planes, or turn on <strong>Select</strong>
+and click. In <strong>Combined</strong>, selecting a machine includes its visible contributors.
+Use <strong>Only selected</strong> to isolate those exact changes. <strong>Show context</strong>
+restores the surrounding work without dropping your selection.</li>
+<li><strong>Explain page</strong> is optional. It selects and explains all the changes on the current
+page when it has up to 45. For a smaller question, pick individual changes.
+<strong>Explain changes</strong> asks your signed-in agent how
+the selected changes interact. It can use saved readings, selected source
+excerpts and learning preferences. When the agent identifies a changed
+rule, the projection can update. <strong>Listen</strong> reads the result aloud.
+Recorded evidence remains available without an agent.
+<strong>Refresh</strong> updates a selection's evidence and clears its explanation.</li>
+<li>Drag to orbit, scroll to zoom, use WASD to pan and press 0 to fit.
+Right-click to go one level deeper. Escape backs out of the current interaction.
+Choose <strong>Done</strong> or toggle <strong>Parallel work</strong> off to leave the comparison.</li>
+</ul>
+<h3 id="check-the-evidence" tabindex="-1">Check the evidence</h3>
+<p>Source files help Tanagra locate a change. A file never gets its own
+position on the floor. If an edit doesn’t map to a machine, its contributor
+can still appear in <strong>Choose planes</strong>. Open the session or checkout and
+check <strong>Evidence</strong> for the source behind a mapped machine.</p>
+<p>When the agent places a change on a machine, choose a rule to inspect
+that input. Under <strong>Agent placement</strong>, solid mint lines show connections
+in the saved model. Dashed amber lines show handoffs inferred from the
+code. A <strong>Connected step</strong> sits beside a machine it interacts with.
+A <strong>Related assembly</strong> groups a separate workflow. <strong>No confirmed connection</strong>
+means the available evidence did not establish a link. Expand <strong>Agent
+comparison</strong> for the sampled source evidence. These placements leave the
+saved model intact.</p>
+<p>The live <strong>Sessions</strong> view samples the last seven days of activity. It
+covers up to 48 sessions with file evidence and up to 48 files per session.
+A session title describes intent. A read shows context. Check the recorded
+edits to see what changed.</p>
+<p>A worktree comparison can include older commits shared by multiple branches.
+Git author names come from up to 24 recent non-merge commits and cannot
+identify who made an uncommitted edit. In a folder containing several
+repositories, Tanagra checks up to 12 indexed linked worktrees and shows up
+to 96 tracked source paths per checkout. Check the comparison base in
+the sidebar. This adds no watches.</p>
+<h3 id="try-the-bookshop-example" tabindex="-1">Try the bookshop example</h3>
+<p>Open <strong>Help → Take the Tanagra Tour</strong> and choose
+<strong>Who is changing delivery?</strong> Three sessions work across two bookshop
+checkouts. At <strong>Choose delivery</strong>, one change blocks printing when a book
+is unavailable. Another requests express labels. Test an express order
+for a book that ran out. The customer should get a delay notice and the
+printer should receive nothing.</p>
+<p><strong>Read the order</strong> and <strong>Reserve stock</strong> also change. They share
+<code>checkout.ts</code>, but each machine has just one contributor. <strong>Shared</strong> focuses on <strong>Choose delivery</strong>. Check the actual
+diff and test the two changes together before concluding they conflict.</p>
+<p><img loading="lazy" width="1790" height="1120" src="screenshots/tour-focus.jpg" alt="Two sessions change the same delivery decision in the bookshop tour" /></p>
+<h2 id="choose-a-look" tabindex="-1">Choose a look</h2>
+<p>Choose <strong>View → Look → Emergence</strong> for cinematic lighting, floating labels
+and consistent assembly colors across views. Use <strong>View → Look → Foundry
+Precision</strong> to return to the original Precision palette. Tanagra remembers
+the choice. The <strong>Look</strong> changes the presentation across the app. A <strong>lens</strong>
+changes which relationships you can see in the model.</p>
+<h2 id="foundry-streamline" tabindex="-1">Foundry Streamline</h2>
+<p>Open the lens picker in the top bar. Under <strong>Foundry finish</strong>, choose
+<strong>Streamline</strong> for open frames, slim rails and exposed tools. <strong>Precision</strong>,
+<strong>Titanium</strong> and <strong>Blueprint</strong> are other finishes for the same machines.
+Switching finishes keeps the layout, operations, rules and payloads.</p>
+<p>In <strong>Closed</strong>, the windows on each cover mark the machines underneath.
+Each brass band on a bundled pipe represents one connection. Choose <strong>Open</strong>
+to see where those connections go.</p>
+<h2 id="read-a-lens" tabindex="-1">Read a lens</h2>
+<p>Use <strong>Second view</strong> to keep a machine in sight while another lens explains
+its relationships. For example, a join in Foundry waits for three builds.
+<strong>Tracks</strong> shows the three inputs. <strong>Bearing</strong> reveals which later steps
+depend on that join. In <strong>Chart</strong>, check a dotted line before assuming
+the connection exists.</p>
+<p>Select a machine to see the complete drawing beside the marks that explain it.
+The lens name folds this strip. Score and Script start folded because their
+scores and letters already have an inline key. <strong>Vocabulary</strong> shows all marks
+present on this page, grouped by what they mean.</p>
+<p>Hover over a mark to preview matching machines. Select it to keep the matches
+and add another mark from either pane to narrow them. For example, a retry
+loop in Organism and a line in Tracks find the machines on that line that can
+retry. The count refers to machines on this page. In Closed, a group can
+contain only some of the matches. The arrows beside the count step between
+individual machines. Escape closes the key, then clears the selection.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lens</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Foundry</td>
+<td>Machines, their rules and payloads, and the paths between them</td>
+</tr>
+<tr>
+<td>Organism</td>
+<td>Cell shape, internal marks, crossings and cargo</td>
+</tr>
+<tr>
+<td>Chart</td>
+<td>What supports a machine or a link, and where evidence ends</td>
+</tr>
+<tr>
+<td>Tracks</td>
+<td>Stops, interchanges, rails and reachable destinations</td>
+</tr>
+<tr>
+<td>Gesture</td>
+<td>The token, movement, decision and recovery</td>
+</tr>
+<tr>
+<td>Stores</td>
+<td>Where data is kept, how it is organized and who accesses it</td>
+</tr>
+<tr>
+<td>Bearing</td>
+<td>Contributors, dependents, loops and reachable outcomes</td>
+</tr>
+<tr>
+<td>Watch</td>
+<td>Documented behavior changes, preserved rules and unknown effects</td>
+</tr>
+<tr>
+<td>Score</td>
+<td>Handoff order, waits, shared starts and required inputs</td>
+</tr>
+<tr>
+<td>Script</td>
+<td>The action and the strokes that modify its rule</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="agent-connections-and-updates" tabindex="-1">Agent connections and updates</h2>
+<p>Choose <strong>Help → Connect a Coding Agent…</strong>. Add the optional Tanagra
+command and keep the Mac app running. In a Claude Code or Hermes session,
+type <code>/tanagra</code>. In Codex, type <code>$tanagra</code>. Tanagra locates the session’s
+folder and connects it to the app.</p>
+<p>To connect just the current folder, open <strong>Settings → Agents and editors</strong>.
+Review the files Tanagra proposes to write. Claude Code and Codex use
+hooks to mark the start and end of a turn and identify paths the agent
+reads. In Codex, review and trust the hooks with <code>/hooks</code> if prompted.
+For Hermes, Tanagra reads its local session record after you connect the
+repository. The optional VS Code extension can show unsaved edits locally.</p>
+<p>The watcher parses files on this Mac without running the project. Under
+<strong>Settings → By itself</strong>, <strong>Read each change as it arrives</strong> and automatic
+folder descriptions are separate options. A description can write
+<code>tanagra.model.json</code> in the project. <strong>Stop for the day at</strong> limits automatic
+work. Explicit requests such as <strong>Explain changes</strong> use your signed-in coding
+agent separately and can send code excerpts and project context to its
+provider. For a walk without an agent request, try <strong>Walkthrough</strong> or
+<strong>Narrate → Local notes</strong>.</p>
+<h3 id="update-tanagra" tabindex="-1">Update Tanagra</h3>
+<p>In the Mac app, <strong>Help → What Changed in Tanagra</strong> opens release notes.
+Use <strong>Tanagra → Check for Updates…</strong> to check for a release. For private
+releases, the Mac needs a GitHub CLI login with repository access.</p>
+<h2 id="voice-setup-for-your-projects" tabindex="-1">Voice setup for your projects</h2>
+<p>The bookshop tour includes prerecorded speech. To generate new narration
+for your own projects, install the optional Kokoro voice locally. With
+Python 3.12 installed, run the following in Terminal. This one-time setup
+downloads packages, the English language model and the Kokoro model and voice.</p>
+<pre><code class="language-sh">voice=&quot;$HOME/Library/Application Support/Tanagra/Voice&quot;
+python3.12 -m venv &quot;$voice&quot;
+&quot;$voice/bin/python&quot; -m pip install &quot;kokoro==0.9.4&quot; &quot;spacy&gt;=3.8,&lt;3.9&quot; torch
+&quot;$voice/bin/python&quot; -m spacy download en_core_web_sm
+&quot;$voice/bin/python&quot; -c 'from kokoro import KPipeline; voice = KPipeline(lang_code=&quot;a&quot;, repo_id=&quot;hexgrad/Kokoro-82M&quot;, device=&quot;cpu&quot;); voice.load_voice(&quot;af_heart&quot;)'
+</code></pre>
+<p>Restart Tanagra. Open a project and choose <strong>Narrate → Local notes</strong> on
+the floor toolbar to test playback. Use the same macOS account for setup
+and playback. If you already have the dependencies and cached voice,
+set <code>TANAGRA_NARRATE_PYTHON</code> to that Python executable in the launch
+environment. Speech synthesis uses cached files offline.</p>
+<p>If you can read an explanation but hear nothing, try <strong>Help → Take the
+Tanagra Tour → Narrated tour</strong>. If that plays, check the Python environment
+and cached voice for your project.</p>
+
+    </article>
+    <footer><a href="#overview">Back to the top ↑</a> <span>Tanagra · User guide</span></footer>
+  </main>
+</div>
+<dialog aria-labelledby="search-title">
+  <form method="dialog">
+    <input id="search-title" type="search" autocomplete="off" spellcheck="false" placeholder="Search sections and examples" aria-label="Search the guide">
+    <button>Close</button>
+  </form>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+</body>
+</html>
