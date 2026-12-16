@@ -58,7 +58,7 @@
   <main>
     <article>
       <div id="overview" tabindex="-1">
-        <div class="meta"><i></i> Tanagra for Mac <span>v1.4.5</span></div>
+        <div class="meta"><i></i> Tanagra for Mac <span>v1.5.0</span></div>
         <h1>Tanagra user guide</h1>
         <p class="lede">Follow a request from one decision to the next. See where parallel changes meet, then check the code behind them.</p>
         <figure>
@@ -86,9 +86,10 @@ the example project.</p>
 <p>Click the <strong>Tanagra logo</strong> to see the running version, build and release notes.</p>
 <h2 id="get-started" tabindex="-1">Get started</h2>
 <ol>
-<li>Choose <strong>File → Watch a Folder…</strong> (⌘O), select a project and choose
-<strong>Watch</strong>. If you’re in Workspace tools, use <strong>Precision floor</strong> to return
-to the view described here.</li>
+<li>Choose <strong>Watch folder</strong> next to the project name or press ⌘K and choose
+<strong>Watch a folder</strong>. Browse into the project or paste its path, then confirm.
+For a linked worktree you can compare with main or open it on its own.
+<strong>File → Watch a Folder…</strong> (⌘O) opens the Mac folder picker.</li>
 <li>Start with a question, such as “Can two customers order the last copy?”
 Pick an entry point in the starts and outcomes menu. <strong>Follow a token</strong>
 shows a possible route. At a fork, choose a branch, then revisit the fork
@@ -161,10 +162,15 @@ to see which outcomes still have a path. <strong>Undo</strong> removes the last 
 </tbody>
 </table></div>
 <h2 id="the-live-floor" tabindex="-1">The live floor</h2>
-<p>Use <strong>As measured</strong> to see structure identified in the source. A <strong>described</strong>
-floor uses a project description to group components by purpose. If a
-description is available, switch between the two to check how a familiar
-business step maps to the code.</p>
+<p>The first scan reports what Tanagra has found locally. On <strong>Source map</strong>,
+machines assemble and connections light up. Use <strong>Skip</strong> to explore right
+away. Choose <strong>Replay floor assembly</strong> in the floor menu to watch it again.
+In narrow windows, open <strong>Project tools → Floors</strong>.</p>
+<p>A <strong>described</strong> floor groups components by purpose. When an agent is preparing
+a description, the floor shows its progress. A reported read or search lights
+up the components Tanagra can match to it. If automatic descriptions are off,
+<strong>Describe behavior</strong> lets you request one. You can use the source map while
+the agent works.</p>
 <ul>
 <li>The folder name opens the project switcher. The next breadcrumb switches
 between the described and measured floors. The session breadcrumb selects
@@ -182,8 +188,12 @@ Use <strong>Precision floor</strong> to return.</li>
 <p><strong>Closed</strong> shows a cover for each assembly of related machines. <strong>Open</strong>
 exposes the machines in the same layout. A large floor is split into
 pages of up to 45 machines. Switch pages on the floor or search with ⌘F.
-Use <strong>All labels</strong> to identify everything in view and <strong>Focused labels</strong>
-to follow one route.</p>
+Click <strong>All labels</strong> at the bottom of the floor to name every visible machine
+or cover. Click again to restore the previous setting. The arrow beside it
+lets you choose <strong>Focused labels</strong> or <strong>No labels</strong>.</p>
+<p>In Open view, a token travels through the machine. Look for a queue advancing
+an item from slot to slot or a turntable guiding it onto a different rail.
+Motion illustrates how components work together. It does not measure live traffic.</p>
 <p>Read a machine in three parts. The <strong>operation</strong> is its job, the <strong>payload</strong>
 is what it handles, and a <strong>rule</strong> changes how it does the job. Two stores
 can share a body while one holds cached results that expire and the other
