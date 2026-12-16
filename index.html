@@ -58,7 +58,7 @@
   <main>
     <article>
       <div id="overview" tabindex="-1">
-        <div class="meta"><i></i> Tanagra for Mac <span>v1.3.1</span></div>
+        <div class="meta"><i></i> Tanagra for Mac <span>v1.4.0</span></div>
         <h1>Tanagra user guide</h1>
         <p class="lede">Follow a request from one decision to the next. See where parallel changes meet, then check the code behind them.</p>
         <figure>
@@ -293,11 +293,17 @@ or <code>@author</code>. Use <strong>Load more</strong> for older matches.</li>
 at the bottom. The swap button reverses a single comparison when both
 directions are supported.</li>
 <li>Choose <strong>Compare</strong>. Each selection gets a letter and a separate plane.
-Select a changed machine to see <strong>Before</strong> and <strong>Now</strong> in the sidebar.
-Choose another letter in the bottom strip to see how that version
-changes the same machine. If it has no change there, the sidebar
-shows the other changes on that plane. <strong>Edit comparison</strong> lets
-you change the baseline while retaining your selections.
+The <strong>Change report</strong> opens automatically. <strong>Before</strong> describes the
+baseline. <strong>Now</strong> explains what changes for the same inputs across
+the selected versions, including planes on later pages.</li>
+<li>Click a machine on the floor or in the report to inspect its decisions
+and evidence. Choose another letter in the bottom strip to see that
+version of the machine or the other changes on that plane. Select
+<strong>All changes</strong> to return to the report.</li>
+<li>Shift-click machines on one or more planes to see their <strong>Before</strong> and
+<strong>Now</strong> pairs together. A machine can have several rules. Choose a rule
+to inspect it, then <strong>Selected changes</strong> to get back to your picks.
+<strong>Edit comparison</strong> retains your versions while you change the baseline.
 <strong>Done</strong> returns to the live floor.</li>
 </ol>
 <div class="table-wrap"><table>
@@ -333,28 +339,46 @@ twice. Tanagra leaves the branches separate. To isolate what one commit
 introduced, choose its parent as the baseline and that commit under <strong>Review</strong>.</p>
 <h3 id="check-comparison-coverage" tabindex="-1">Check comparison coverage</h3>
 <ul>
-<li>Git comparisons use committed snapshots. To include local edits, use
+<li>
+<p>With automatic reading enabled, your agent can identify up to 12
+decisions per version. The report draws on those decisions across
+up to 45 versions, even when you filter the floor. Combining versions
+uses an additional reading that counts toward your daily limit.
+Check the notes for sampled or missing evidence. If a report is
+unavailable, you can still inspect each plane.</p>
+</li>
+<li>
+<p>Git comparisons use committed snapshots. To include local edits, use
 <strong>Project tools → Manage worktrees</strong> to watch the checkout, then
 <strong>Compare worktrees</strong>. A worktree diff includes commits since the
-branch diverged and uncommitted edits.</li>
-<li>For a watched session, Tanagra compares the last recorded saves on
+branch diverged and uncommitted edits.</p>
+</li>
+<li>
+<p>For a watched session, Tanagra compares the last recorded saves on
 paths with evidence on both sides. For Codex sessions without saves,
 Tanagra also checks completed edits and local Git history across
 linked worktrees. <strong>Committed</strong> uses the checkout’s last recorded
 commit during the session. It can include other people’s work.
 <strong>Session start only</strong> compares the starting commit and excludes
-changes made during that session.</li>
-<li>Check the coverage on each plane. A partial file can show just the
+changes made during that session.</p>
+</li>
+<li>
+<p>Check the coverage on each plane. A partial file can show just the
 lines from a recorded edit when the file is absent on the other side.
 Tanagra never fills gaps with the current working copy. If two sessions
-have no comparable saved state, try a Git baseline.</li>
-<li>Each comparison that includes a session considers up to 96 recorded
+have no comparable saved state, try a Git baseline.</p>
+</li>
+<li>
+<p>Each comparison that includes a session considers up to 96 recorded
 paths. A Git-to-Git comparison samples up to 192 eligible changed paths.
 Large edits can be excerpted further. Inspect the original diff when a
-decision matters or the floor shows a partial sample.</li>
-<li>If a selected version moves before it can be read, use <strong>Edit comparison</strong>
+decision matters or the floor shows a partial sample.</p>
+</li>
+<li>
+<p>If a selected version moves before it can be read, use <strong>Edit comparison</strong>
 and reselect it. A blank plane can also mean that an edit falls outside
-the current floor.</li>
+the current floor.</p>
+</li>
 </ul>
 <h2 id="parallel-work" tabindex="-1">Parallel work</h2>
 <p>Turn on <strong>Parallel work</strong> on the Foundry floor. It opens in <strong>Combined</strong>.
@@ -448,7 +472,8 @@ doesn’t count as changing that machine.</li>
 <li>Choose one assembly in <strong>All sections</strong> to dim the rest of the floor.
 Shift-click individual projections on different planes, or turn on <strong>Select</strong>
 and click. In <strong>Combined</strong>, selecting a machine includes its visible contributors.
-Use <strong>Only selected</strong> to isolate those exact changes. <strong>Show context</strong>
+The sidebar groups the available <strong>Before</strong> and <strong>Now</strong> pairs by machine
+and plane as you select them. Use <strong>Only selected</strong> to isolate those exact changes. <strong>Show context</strong>
 restores the surrounding work without dropping your selection.</li>
 <li><strong>Explain page</strong> is optional. It selects and explains all the changes on the current
 page when it has up to 45. For a smaller question, pick individual changes.
